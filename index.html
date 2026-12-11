@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-a8zD6GZrhNyyWbbgGheCYBK/qBno8o42vymGXHjEpoM=' 'sha256-TEDNJ679XQvIIHo8fDEg/lMotI8DCv0Ypu+6QlI5qE8=' https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-a8zD6GZrhNyyWbbgGheCYBK/qBno8o42vymGXHjEpoM=' 'sha256-KxG4KemuG03E2cawxGJMDQDoVxu1QbZbE2VnARTe4wc=' https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prépa Certifs</title>
@@ -109,8 +109,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .tool:active { transform: scale(0.94); }
 .tool svg { width: 17px; height: 17px; transition: transform .5s var(--ease); }
 .tool.spin svg { transform: rotate(180deg); }
-.lang-opt { opacity: 0.45; transition: opacity .2s; }
-.lang-opt.on { opacity: 1; color: var(--accent); }
+.lang-opt { color: var(--muted); transition: color .2s; }
+.lang-opt.on { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 30; background: var(--ink); color: var(--surface); padding: 8px 14px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.skip:focus { top: calc(env(safe-area-inset-top, 0px) + 8px); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 
 /* Mise en page */
 .wrap { max-width: 1240px; margin: 0 auto; padding-block: 32px 80px;
@@ -181,6 +185,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .card .go { position: absolute; right: 14px; bottom: 12px; color: var(--fam); opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .25s var(--ease); }
 .card:hover .go { opacity: 1; transform: none; }
 .card.formation { background: var(--sunk); border-style: dashed; }
+.card.formation .c { color: color-mix(in srgb, var(--fam) 80%, var(--ink)); }
 .chip { font-size: 0.74rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; background: var(--sunk); color: var(--muted); }
 .chip.ok { background: var(--ok-soft); color: var(--ok); }
 .chip.ko { background: var(--bad-soft); color: var(--bad); }
@@ -262,8 +267,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .verdict.ok { background: var(--ok-soft); }
 .verdict.ko { background: var(--bad-soft); }
 .verdict a { font-size: 0.86rem; }
-.report { align-self: flex-start; background: none; border: 0; padding: 2px 0; font: inherit; font-size: 0.82rem; color: var(--muted, inherit); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; opacity: .8; }
-.report:hover, .report:focus-visible { opacity: 1; }
+.report { align-self: flex-start; background: none; border: 0; padding: 2px 0; font: inherit; font-size: 0.82rem; color: var(--muted, inherit); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.report:hover, .report:focus-visible { color: var(--ink); }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .report-form { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
 .report-form textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 0.92rem; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: inherit; resize: vertical; }
 .kbd { font: 0.76rem var(--f-mono); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
@@ -277,7 +283,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .grid-nav button:hover { transform: translateY(-2px); }
 .grid-nav button.ans { background: var(--accent-soft); border-color: var(--accent); }
 .grid-nav button.cur { outline: 2px solid var(--ink); outline-offset: 1px; }
-.grid-nav button.flag::after { content: ""; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--warn); }
+.grid-nav button.flag::after { content: "⚑"; content: "⚑" / ""; position: absolute; top: -1px; right: 2px; font-size: 0.68rem; line-height: 1; color: var(--warn); }
+.grid-nav button.ans::before { content: "✓"; content: "✓" / ""; position: absolute; bottom: 0; right: 3px; font-size: 0.62rem; line-height: 1; color: var(--accent); }
+.grid-nav button[aria-current] { font-weight: 700; }
+#mock-title { scroll-margin-top: 150px; }
 .grid-nav button.r-ok { background: var(--ok-soft); border-color: var(--ok); }
 .grid-nav button.r-ko { background: var(--bad-soft); border-color: var(--bad); }
 .score-big { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
@@ -376,13 +385,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 </style>
 </head>
 <body>
+<a class="skip" id="skip" href="#contenu">Aller au contenu</a>
 <header class="top">
   <div class="top-in">
     <a class="brand" href="#accueil" id="brand"><span class="brand-mark">PC</span><b id="brand-name">Prépa Certifs</b></a>
     <nav class="fams" id="fams"></nav>
     <div class="search">
-      <input id="q" type="search" autocomplete="off">
-      <div class="results" id="results" hidden></div>
+      <input id="q" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results">
+      <div class="results" id="results" role="listbox" hidden></div>
+      <p class="sr-only" id="q-status" role="status"></p>
     </div>
     <div class="tools">
       <button class="tool" id="theme" type="button"></button>
@@ -390,7 +401,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     </div>
   </div>
 </header>
-<div class="wrap" id="view"><p class="small">Chargement… / Loading…</p></div>
+<main class="wrap" id="view" tabindex="-1"><p class="small">Chargement… / Loading…</p></main>
 <footer class="foot" id="foot"></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js" integrity="sha512-xeUh+KxNyTufZOje++oQHstlMQ8/rpyzPuM+gjMFYK3z5ILJGE7l2NvYL+XfliKURMpBIKKp1XoPN/qswlSMFA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -438,7 +449,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       mockNotice: "Seuil de réussite : {s}/1000. Ici le score est proportionnel au nombre de bonnes réponses ; le vrai examen utilise un score pondéré, et ses questions sont différentes.",
       resume: "Reprendre ({t} restantes)", restart: "Recommencer à zéro", start: "Commencer l'examen blanc", myMocks: "Tes examens blancs", goodAnswers: "{a}/{b} bonnes réponses",
       answered: "{a}/{b} répondues", finish: "Terminer", questionN: "Question {a} / {b}", flag: "Marquer pour revoir", prev: "← Précédente", next: "Suivante →", gotoQ: "Aller à une question",
-      mockHint: "Pastille orange : question marquée. Clavier : <span class=\"kbd\">a</span>–<span class=\"kbd\">d</span> pour répondre, flèches pour naviguer.",
+      mockHint: "✓ : question répondue, ⚑ : question marquée. Clavier : <span class=\"kbd\">a</span>–<span class=\"kbd\">d</span> pour répondre, flèches pour naviguer.",
+      mockHintOff: "✓ : question répondue, ⚑ : question marquée. Raccourcis clavier désactivés.", isAnswered: "répondue", isFlagged: "marquée",
+      skip: "Aller au contenu", res1: "1 résultat, flèches haut et bas pour choisir.", resN: "{n} résultats, flèches haut et bas pour choisir.",
+      keysOff: "Désactiver les raccourcis", keysOn: "Activer les raccourcis", keysOffHint: "Raccourcis clavier désactivés.",
       gradeNow: "Corriger maintenant", keepGoing: "Continuer l'examen", unanswered1: "1 question sans réponse (comptée fausse). ", unansweredN: "{n} questions sans réponse (comptées fausses). ", allAnswered: "Toutes les questions ont une réponse. ",
       flagged1: "1 question marquée pour revoir. ", flaggedN: "{n} questions marquées pour revoir. ", gradeQ: "Corriger l'examen ?", mockRunning: "Examen blanc en cours",
       passed: "Réussi", notYet: "Pas encore", threshold: "seuil {s}", byDom: "Par domaine", weakHint: "En rouge, les domaines sous 70 % : relis leur fiche.", newMock: "Nouvel examen blanc", details: "Correction détaillée",
@@ -482,7 +496,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       mockNotice: "Pass mark: {s}/1000. Here the score is proportional to the number of correct answers; the real exam uses a weighted score, and its questions are different.",
       resume: "Resume ({t} left)", restart: "Start over", start: "Start the mock exam", myMocks: "Your mock exams", goodAnswers: "{a}/{b} correct answers",
       answered: "{a}/{b} answered", finish: "Finish", questionN: "Question {a} / {b}", flag: "Flag for review", prev: "← Previous", next: "Next →", gotoQ: "Go to a question",
-      mockHint: "Orange dot: flagged question. Keyboard: <span class=\"kbd\">a</span>–<span class=\"kbd\">d</span> to answer, arrows to move.",
+      mockHint: "✓: answered question, ⚑: flagged question. Keyboard: <span class=\"kbd\">a</span>–<span class=\"kbd\">d</span> to answer, arrows to move.",
+      mockHintOff: "✓: answered question, ⚑: flagged question. Keyboard shortcuts are off.", isAnswered: "answered", isFlagged: "flagged",
+      skip: "Skip to content", res1: "1 result, use up and down arrows to choose.", resN: "{n} results, use up and down arrows to choose.",
+      keysOff: "Turn off shortcuts", keysOn: "Turn on shortcuts", keysOffHint: "Keyboard shortcuts are off.",
       gradeNow: "Grade now", keepGoing: "Keep going", unanswered1: "1 unanswered question (counted wrong). ", unansweredN: "{n} unanswered questions (counted wrong). ", allAnswered: "Every question has an answer. ",
       flagged1: "1 question flagged for review. ", flaggedN: "{n} questions flagged for review. ", gradeQ: "Grade the exam?", mockRunning: "Mock exam in progress",
       passed: "Passed", notYet: "Not yet", threshold: "pass mark {s}", byDom: "By domain", weakHint: "In red, domains under 70%: reread their study sheet.", newMock: "New mock exam", details: "Detailed review",
@@ -496,6 +513,22 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   try { var sl = localStorage.getItem("prepa-certifs:lang"); if (sl === "fr" || sl === "en") L = sl; else L = /^fr\b/i.test(navigator.language || "fr") ? "fr" : "en"; } catch (e) {}
   function t(k, v) { var s = (T[L][k] != null ? T[L][k] : T.fr[k]) || ""; if (v) s = s.replace(/\{(\w+)\}/g, function (_, x) { return v[x] != null ? v[x] : ""; }); return s; }
   function nq(n) { return n === 1 ? t("qCount1") : t("qCountN", { n: n }); }
+  // Raccourcis d'une lettre (a à d) : désactivables (WCAG 2.1.4), choix gardé dans ce navigateur.
+  var KEYS = true;
+  try { KEYS = localStorage.getItem("prepa-certifs:keys") !== "off"; } catch (e) {}
+  function keysToggle(hintOn, hintOff) {
+    return '<p class="small" id="keys-hint">' + (KEYS ? t(hintOn) : esc(t(hintOff))) + ' <button type="button" class="linkbtn" id="keys-tog" aria-pressed="' + (!KEYS) + '">' + esc(KEYS ? t("keysOff") : t("keysOn")) + "</button></p>";
+  }
+  function bindKeysToggle(hintOn, hintOff) {
+    var b = document.getElementById("keys-tog"); if (!b) return;
+    b.addEventListener("click", function () {
+      KEYS = !KEYS;
+      try { localStorage.setItem("prepa-certifs:keys", KEYS ? "on" : "off"); } catch (e) {}
+      var p = document.getElementById("keys-hint"), tmp = document.createElement("div");
+      tmp.innerHTML = keysToggle(hintOn, hintOff); p.replaceWith(tmp.firstChild);
+      bindKeysToggle(hintOn, hintOff); document.getElementById("keys-tog").focus();
+    });
+  }
 
   // ---------- Stockage local (navigateur du visiteur) ----------
   var KEY = "prepa-certifs:v1";
@@ -530,6 +563,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     document.getElementById("fams").setAttribute("aria-label", t("famsAria"));
     qInput.placeholder = t("searchPh"); qInput.setAttribute("aria-label", t("searchAria"));
     document.getElementById("foot").textContent = t("foot");
+    document.getElementById("skip").textContent = t("skip");
     paintTheme();
   }
   langBtn.addEventListener("click", function () {
@@ -607,7 +641,16 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     view.innerHTML = html; view.setAttribute("data-fam", fam || ""); enhance(view);
     var first = view.firstElementChild; if (first) { first.classList.remove("enter"); void first.offsetWidth; first.classList.add("enter"); }
     window.scrollTo(0, 0);
+    if (FOCUS) focusTitle();
   }
+  // Focus sur le titre principal à chaque changement de vue (pas au premier affichage ni au changement de langue).
+  var FOCUS = false;
+  function focusTitle() {
+    var h = view.querySelector("h1") || view;
+    if (h !== view) h.setAttribute("tabindex", "-1");
+    h.focus({ preventScroll: true });
+  }
+  document.getElementById("skip").addEventListener("click", function (ev) { ev.preventDefault(); focusTitle(); window.scrollTo(0, 0); });
   function sideWrap(sideHtml, mainHtml) {
     return '<div class="with-side"><div class="side-wrap" id="sidewrap"><button class="btn side-toggle" type="button" id="sidetog" aria-expanded="false">' + esc(t("toc")) + '</button><nav class="side" aria-label="' + esc(t("toc")) + '">' + sideHtml + '</nav></div><div class="main">' + mainHtml + "</div></div>";
   }
@@ -663,7 +706,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       return '<a href="#famille-' + f.id + '" data-fam="' + f.id + '" class="' + (active === f.id ? "active" : "") + '">' + esc(f.id === "power-platform" ? "Power Platform" : f.id === "atlassian" ? "Jira" : f.nom) + "</a>";
     }).join("");
   }
-  var qInput = document.getElementById("q"), qRes = document.getElementById("results"), qSel = -1;
+  var qInput = document.getElementById("q"), qRes = document.getElementById("results"), qStatus = document.getElementById("q-status"), qSel = -1;
   function searchItems() {
     var items = D.examens.map(function (e) { return { href: e.id, c: e.code, t: e.titre, fam: e.famille, hay: (e.code + " " + e.titre + " " + FAM[e.famille].nom + " " + e.niveau + " " + (e.mots_cles || "")).toLowerCase() }; });
     D.formations.forEach(function (m) { items.push({ href: "formation-m" + m.n, c: t("course") + " " + m.n, t: m.title, fam: "claude", hay: ("formation course cours claude academy " + m.title).toLowerCase() }); });
@@ -671,27 +714,33 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   }
   function runSearch() {
     var v = qInput.value.trim().toLowerCase();
-    if (!v || !D) { qRes.hidden = true; return; }
+    if (!v || !D) { hideResults(); qStatus.textContent = ""; return; }
     var words = v.split(/\s+/);
     var hits = searchItems().filter(function (it) { return words.every(function (w) { return it.hay.indexOf(w) !== -1; }); }).slice(0, 8);
-    qSel = -1;
-    qRes.innerHTML = hits.length ? hits.map(function (h) { return '<a href="#' + h.href + '" data-fam="' + h.fam + '"><span class="c">' + esc(h.c) + "</span><span>" + esc(h.t) + "</span></a>"; }).join("") : "<p>" + esc(t("noMatch")) + "</p>";
-    qRes.hidden = false;
+    qSel = -1; qInput.removeAttribute("aria-activedescendant");
+    // Motif combobox (WAI-ARIA APG) : le focus reste dans le champ, l'option active est désignée par aria-activedescendant.
+    qRes.innerHTML = hits.length ? hits.map(function (h, i) { return '<a href="#' + h.href + '" id="qopt-' + i + '" role="option" aria-selected="false" tabindex="-1" data-fam="' + h.fam + '"><span class="c">' + esc(h.c) + "</span><span>" + esc(h.t) + "</span></a>"; }).join("") : '<p role="option" aria-disabled="true" aria-selected="false" id="qopt-none">' + esc(t("noMatch")) + "</p>";
+    qRes.hidden = false; qInput.setAttribute("aria-expanded", "true");
+    qStatus.textContent = hits.length ? (hits.length === 1 ? t("res1") : t("resN", { n: hits.length })) : t("noMatch");
   }
+  function hideResults() { qRes.hidden = true; qInput.setAttribute("aria-expanded", "false"); qInput.removeAttribute("aria-activedescendant"); qSel = -1; }
   qInput.addEventListener("input", runSearch);
   qInput.addEventListener("keydown", function (e) {
     var links = qRes.querySelectorAll("a");
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      e.preventDefault(); if (!links.length) return;
+      e.preventDefault();
+      if (qRes.hidden && qInput.value.trim()) { runSearch(); links = qRes.querySelectorAll("a"); }
+      if (!links.length) return;
       qSel = (qSel + (e.key === "ArrowDown" ? 1 : -1) + links.length) % links.length;
-      links.forEach(function (l, i) { l.classList.toggle("sel", i === qSel); });
+      links.forEach(function (l, i) { l.classList.toggle("sel", i === qSel); l.setAttribute("aria-selected", i === qSel ? "true" : "false"); });
+      qInput.setAttribute("aria-activedescendant", links[qSel].id);
     } else if (e.key === "Enter") {
-      var a = links[qSel >= 0 ? qSel : 0]; if (a) { location.hash = a.getAttribute("href"); closeSearch(); }
-    } else if (e.key === "Escape") { closeSearch(); }
+      var a = qRes.hidden ? null : links[qSel >= 0 ? qSel : 0]; if (a) { e.preventDefault(); closeSearch(); location.hash = a.getAttribute("href"); }
+    } else if (e.key === "Escape") { if (!qRes.hidden) { e.preventDefault(); hideResults(); } else { qInput.value = ""; qStatus.textContent = ""; } }
   });
-  function closeSearch() { qRes.hidden = true; qInput.value = ""; qInput.blur(); }
+  function closeSearch() { hideResults(); qInput.value = ""; qStatus.textContent = ""; qInput.blur(); }
   qRes.addEventListener("click", function (e) { if (e.target.closest("a")) closeSearch(); });
-  document.addEventListener("click", function (e) { if (!e.target.closest(".search")) qRes.hidden = true; });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".search")) hideResults(); });
 
   // ---------- Accueil ----------
   function examCard(e) {
@@ -933,8 +982,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     pLayout(o.crumbs + '<header class="page-head"><span class="code-tag">' + esc(o.label) + '</span><div class="qhead"><h1>' + esc(o.title) + '</h1><span class="qcount">' + (P.i + 1) + " / " + n + " · " + esc(t(good === 1 ? "good1" : "goodN", { n: good })) + '</span></div><div class="qbar"><i style="width:' + Math.round(100 * P.i / n) + '%"></i></div></header>' +
       '<div class="qcard"><span class="qtag">' + esc(q.domNom) + '</span><p class="qtext">' + mi(q.q) + '</p><div class="opts" role="group" aria-label="' + esc(t("answersAria")) + '">' +
       it.opts.map(function (x) { return '<button type="button" class="opt" data-orig="' + x.orig + '"><span class="l">' + x.l + ")</span><span>" + mi(x.t) + "</span></button>"; }).join("") +
-      '</div><div id="after"></div></div><p class="small">' + t("keysHint") + "</p>");
+      '</div><div id="after"><div id="verdict" role="status"></div><div id="after-act"></div></div></div>' + keysToggle("keysHint", "keysOffHint"));
     view.querySelectorAll(".opt").forEach(function (b) { b.addEventListener("click", function () { pAnswer(b.dataset.orig); }); });
+    bindKeysToggle("keysHint", "keysOffHint");
   }
   function pAnswer(orig) {
     if (!P || P.picks.length > P.i) return;
@@ -948,8 +998,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     });
     var bar = view.querySelector(".qbar i"); if (bar) bar.style.width = Math.round(100 * (P.i + 1) / P.items.length) + "%";
     var last = P.i === P.items.length - 1;
-    document.getElementById("after").innerHTML = '<div class="verdict ' + (ok ? "ok" : "ko") + '"><b>' + esc(ok ? t("rightAns") : t("expected", { l: right.l })) + "</b><span>" + mi(q.why) + "</span>" + (q.src ? '<a href="' + esc(q.src) + '" target="_blank" rel="noopener">' + esc(t("source")) + "</a>" : "") + reportBtn(P.o.key, q.n) + "</div>" +
-      '<div class="row" style="margin-top:14px"><button class="btn primary" id="next" type="button">' + esc(last ? t("seeResult") : t("nextQ")) + "</button></div>";
+    // Zone role="status" présente dès l'affichage de la question : le lecteur d'écran annonce le verdict et l'explication.
+    document.getElementById("verdict").innerHTML = '<div class="verdict ' + (ok ? "ok" : "ko") + '"><b>' + esc(ok ? t("rightAns") : t("expected", { l: right.l })) + "</b><span>" + mi(q.why) + "</span>" + (q.src ? '<a href="' + esc(q.src) + '" target="_blank" rel="noopener">' + esc(t("source")) + "</a>" : "") + reportBtn(P.o.key, q.n) + "</div>";
+    document.getElementById("after-act").innerHTML = '<div class="row" style="margin-top:14px"><button class="btn primary" id="next" type="button">' + esc(last ? t("seeResult") : t("nextQ")) + "</button></div>";
     var nx = document.getElementById("next"); nx.addEventListener("click", pNext); nx.focus({ preventScroll: true });
   }
   function pNext() { if (!P || P.picks.length <= P.i) return; if (P.i < P.items.length - 1) { P.i++; drawPQ(); } else pDone(); }
@@ -976,8 +1027,30 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     return { id: e.id, start: Date.now(), dur: Math.round(qs.length * e.minutes_par_question * 60), i: 0,
       items: qs.map(function (q) { return { n: q.n, opts: shuffle(["a", "b", "c", "d"]) }; }), ans: {}, flag: {} };
   }
+  // Un examen blanc en cours (S.cur) garde les numéros de ses questions. Si une publication a retiré une question
+  // ou changé ses options, on l'écarte (avec sa réponse et sa marque) au lieu de planter ; plus aucune question : l'examen est abandonné.
+  function cleanMock(m) {
+    var e = m && EX[m.id]; if (!e || !Array.isArray(m.items)) return null;
+    var keep = m.items.filter(function (x) {
+      var q = x && qByN(e, x.n); if (!q || !Array.isArray(x.opts) || x.opts.length !== q.options.length) return false;
+      return x.opts.every(function (l) { return q.options.some(function (o) { return o.l === l; }); });
+    });
+    if (!keep.length) return null;
+    if (keep.length !== m.items.length) {
+      var ns = {}; keep.forEach(function (x) { ns[x.n] = true; });
+      var curN = m.items[m.i] && m.items[m.i].n;
+      ["ans", "flag"].forEach(function (k) { var o = m[k] || {}; Object.keys(o).forEach(function (n) { if (!ns[n]) delete o[n]; }); m[k] = o; });
+      m.dur = Math.round(m.dur * keep.length / m.items.length);
+      m.items = keep;
+      var j = keep.map(function (x) { return x.n; }).indexOf(curN);
+      m.i = j >= 0 ? j : Math.min(m.i || 0, keep.length - 1);
+    }
+    m.ans = m.ans || {}; m.flag = m.flag || {}; m.i = Math.max(0, Math.min(m.i || 0, m.items.length - 1));
+    return m;
+  }
   function viewMockIntro(e) {
     var qs = examQuestions(e), mins = Math.round(Math.min(qs.length, DRAW) * e.minutes_par_question);
+    if (S.cur && S.cur.id === e.id) { if (!cleanMock(S.cur)) S.cur = null; save(); }
     var cur = S.cur && S.cur.id === e.id;
     var main = examHeader(e, t("mockExam")) +
       '<header class="page-head"><span class="code-tag">' + esc(e.code) + "</span><h1>" + esc(t("mockExam")) + '</h1><p class="lede">' + esc(t("mockLede", { n: Math.min(qs.length, DRAW), m: mins }) + (qs.length > DRAW ? " " + t("mockBank", { n: DRAW, b: qs.length }) : "")) + "</p></header>" +
@@ -991,38 +1064,50 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     }).join("") + "</div>";
     setView(sideWrap(examSide(e, "examen"), '<div class="col">' + main + "</div>"), e.famille);
     bindSide();
-    if (cur) document.getElementById("resume").addEventListener("click", function () { M = S.cur; drawMock(); });
-    document.getElementById("go").addEventListener("click", function () { M = S.cur = newMock(e); save(); drawMock(); });
+    if (cur) document.getElementById("resume").addEventListener("click", function () { M = cleanMock(S.cur); if (!M) { S.cur = null; save(); viewMockIntro(e); return; } drawMock("title"); });
+    document.getElementById("go").addEventListener("click", function () { M = S.cur = newMock(e); save(); drawMock("title"); });
     document.title = t("mockExam") + " · " + e.code;
   }
   function mockExam() { return EX[M.id]; }
   function qByN(e, n) { var all = examQuestions(e); for (var i = 0; i < all.length; i++) if (all[i].n === n) return all[i]; return null; }
-  function drawMock() {
-    var e = mockExam(), it = M.items[M.i], q = qByN(e, it.n), n = M.items.length, answered = Object.keys(M.ans).length;
+  // focus : "title" (titre de la question), "opt" (option choisie), ou l'id d'un bouton à garder sous le focus.
+  function drawMock(focus) {
+    if (!cleanMock(M)) { var e0 = mockExam(); S.cur = null; M = null; clearInterval(tick); save(); if (e0) viewMockIntro(e0); else route(); return; }
+    var e = mockExam(), it = M.items[M.i], q = qByN(e, it.n), n = M.items.length, answered = M.items.filter(function (x) { return M.ans[x.n]; }).length;
     var optsByL = {}; q.options.forEach(function (x) { optsByL[x.l] = x; });
     var html = '<div class="main"><div class="col">' +
       '<div class="mock-bar"><div><b>' + esc(e.code) + '</b> <span class="small">· ' + esc(t("answered", { a: answered, b: n })) + '</span></div><span class="timer" id="timer">--:--</span><button class="btn" id="finish" type="button">' + esc(t("finish")) + "</button></div>" +
-      '<div class="qcard"><div class="qhead"><span class="qtag">' + esc(t("questionN", { a: M.i + 1, b: n })) + '</span><label class="small"><input type="checkbox" id="flag" ' + (M.flag[it.n] ? "checked" : "") + "> " + esc(t("flag")) + "</label></div>" +
+      '<div class="qcard"><div class="qhead"><h1 class="qtag" id="mock-title" tabindex="-1">' + esc(t("questionN", { a: M.i + 1, b: n })) + '</h1><label class="small"><input type="checkbox" id="flag" ' + (M.flag[it.n] ? "checked" : "") + "> " + esc(t("flag")) + "</label></div>" +
       '<p class="qtext">' + mi(q.q) + '</p><div class="opts" role="radiogroup" aria-label="' + esc(t("answersAria")) + '">' +
       it.opts.map(function (orig, k) { return '<button type="button" role="radio" aria-checked="' + (M.ans[it.n] === orig) + '" class="opt' + (M.ans[it.n] === orig ? " picked" : "") + '" data-orig="' + orig + '"><span class="l">' + "abcd"[k] + ")</span><span>" + mi(optsByL[orig].t) + "</span></button>"; }).join("") +
       '</div><div class="row"><button class="btn" id="prev" type="button" ' + (M.i ? "" : "disabled") + ">" + esc(t("prev")) + '</button><button class="btn primary" id="nextq" type="button">' + esc(M.i < n - 1 ? t("next") : t("finish")) + "</button></div></div>" +
-      '<div class="grid-nav" aria-label="' + esc(t("gotoQ")) + '">' + M.items.map(function (x, k) { return '<button type="button" data-k="' + k + '" class="' + (M.ans[x.n] ? "ans " : "") + (M.flag[x.n] ? "flag " : "") + (k === M.i ? "cur" : "") + '" aria-label="' + esc(t("questionN", { a: k + 1, b: n })) + '">' + (k + 1) + "</button>"; }).join("") + "</div>" +
-      '<p class="small">' + t("mockHint") + "</p>" +
+      '<div class="grid-nav" role="group" aria-label="' + esc(t("gotoQ")) + '">' + M.items.map(function (x, k) {
+        var lbl = t("questionN", { a: k + 1, b: n }) + (M.ans[x.n] ? ", " + t("isAnswered") : "") + (M.flag[x.n] ? ", " + t("isFlagged") : "");
+        return '<button type="button" data-k="' + k + '" class="' + (M.ans[x.n] ? "ans " : "") + (M.flag[x.n] ? "flag " : "") + (k === M.i ? "cur" : "") + '"' + (k === M.i ? ' aria-current="true"' : "") + ' aria-label="' + esc(lbl) + '">' + (k + 1) + "</button>"; }).join("") + "</div>" +
+      keysToggle("mockHint", "mockHintOff") +
       '<div id="confirm" hidden class="reset-confirm"><p id="confirm-txt"></p><div class="row"><button class="btn dark" id="really" type="button">' + esc(t("gradeNow")) + '</button><button class="btn" id="cancel" type="button">' + esc(t("keepGoing")) + "</button></div></div>" +
       "</div></div>";
     view.innerHTML = html; view.setAttribute("data-fam", e.famille);
     view.querySelectorAll(".opt").forEach(function (b) { b.addEventListener("click", function () { mPick(b.dataset.orig); }); });
-    view.querySelectorAll(".grid-nav button").forEach(function (b) { b.addEventListener("click", function () { M.i = +b.dataset.k; save(); drawMock(); }); });
-    document.getElementById("flag").addEventListener("change", function (ev) { M.flag[it.n] = ev.target.checked; save(); drawMock(); });
-    document.getElementById("prev").addEventListener("click", function () { if (M.i) { M.i--; save(); drawMock(); } });
-    document.getElementById("nextq").addEventListener("click", function () { if (M.i < n - 1) { M.i++; save(); drawMock(); } else askFinish(); });
+    view.querySelectorAll(".grid-nav button").forEach(function (b) { b.addEventListener("click", function () { M.i = +b.dataset.k; save(); drawMock("grid"); }); });
+    document.getElementById("flag").addEventListener("change", function (ev) { M.flag[it.n] = ev.target.checked; save(); drawMock("flag"); });
+    document.getElementById("prev").addEventListener("click", function () { if (M.i) { M.i--; save(); drawMock(M.i ? "prev" : "nextq"); } });
+    document.getElementById("nextq").addEventListener("click", function () { if (M.i < n - 1) { M.i++; save(); drawMock("nextq"); } else askFinish(); });
     document.getElementById("finish").addEventListener("click", askFinish);
-    document.getElementById("cancel").addEventListener("click", function () { document.getElementById("confirm").hidden = true; });
+    document.getElementById("cancel").addEventListener("click", function () { document.getElementById("confirm").hidden = true; document.getElementById("finish").focus(); });
     document.getElementById("really").addEventListener("click", finishMock);
+    bindKeysToggle("mockHint", "mockHintOff");
     startTick();
     document.title = t("mockRunning") + " · " + e.code;
+    // La vue est reconstruite à chaque action : on remet le focus là où l'utilisateur était, sinon il repartirait du haut de la page.
+    var fe = null;
+    if (focus === "opt") fe = view.querySelector('.opt[aria-checked="true"]');
+    else if (focus === "grid") fe = view.querySelector('.grid-nav button[aria-current]');
+    else if (focus && focus !== "title") fe = document.getElementById(focus);
+    if (fe && fe.disabled) fe = null;
+    if (focus) (fe || document.getElementById("mock-title")).focus({ preventScroll: focus !== "title" });
   }
-  function mPick(orig) { var it = M.items[M.i]; M.ans[it.n] = orig; save(); drawMock(); }
+  function mPick(orig) { var it = M.items[M.i]; M.ans[it.n] = orig; save(); drawMock("opt"); }
   function askFinish() {
     var left = M.items.length - Object.keys(M.ans).length, flagged = M.items.filter(function (x) { return M.flag[x.n]; }).length;
     document.getElementById("confirm-txt").textContent = (left ? t(left === 1 ? "unanswered1" : "unansweredN", { n: left }) : t("allAnswered")) + (flagged ? t(flagged === 1 ? "flagged1" : "flaggedN", { n: flagged }) : "") + t("gradeQ");
@@ -1045,11 +1130,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   }
   function finishMock() {
     clearInterval(tick);
-    var e = mockExam(), all = examQuestions(e), byN = {}; all.forEach(function (q) { byN[q.n] = q; });
+    var e = mockExam();
+    if (!cleanMock(M)) { S.cur = null; M = null; save(); if (e) viewMockIntro(e); else route(); return; } // questions retirées depuis le début de l'examen
+    var all = examQuestions(e), byN = {}; all.forEach(function (q) { byN[q.n] = q; });
     var ok = 0, perDom = {};
     e.domaines.forEach(function (d) { perDom[d.id] = { nom: d.nom, ok: 0, total: 0 }; });
     var r = res(e.id);
-    M.items.forEach(function (x) { var q = byN[x.n], good = M.ans[x.n] === q.a; if (good) ok++; perDom[q.dom].total++; if (good) perDom[q.dom].ok++; r[x.n] = good; });
+    M.items.forEach(function (x) { var q = byN[x.n], good = M.ans[x.n] === q.a; if (good) ok++; if (perDom[q.dom]) { perDom[q.dom].total++; if (good) perDom[q.dom].ok++; } r[x.n] = good; });
     var total = M.items.length, score = Math.round(1000 * ok / total);
     (S.mocks[e.id] = S.mocks[e.id] || []).push({ d: Date.now(), score: score, ok: ok, total: total });
     if (S.mocks[e.id].length > 20) S.mocks[e.id].shift();
@@ -1062,7 +1149,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     var rev = done.items.map(function (x, k) {
       var q = byN[x.n], pick = done.ans[x.n], good = pick === q.a, a = q.options.filter(function (o) { return o.l === q.a; })[0], p = q.options.filter(function (o) { return o.l === pick; })[0];
       return '<details' + (good ? "" : " open") + '><summary><span class="st ' + (good ? "ok-t" : "ko-t") + '">' + (good ? "✓" : "✗") + " " + (k + 1) + "</span><span>" + mi(q.q) + '</span></summary><div class="body">' +
-        (good ? "" : "<p><b>" + esc(t("yourAns")) + "</b> " + (p ? mi(p.t) : "<i>" + esc(t("none")) + "</i>") + "</p>") + "<p><b>" + esc(t("goodAns")) + "</b> " + mi(a.t) + "</p><p>" + mi(q.why) + '</p><p class="small">' + esc(q.domNom) + ' · <a href="' + esc(q.src) + '" target="_blank" rel="noopener">' + esc(t("source")) + "</a></p>" + reportBtn(e.id, q.n) + "</div></details>";
+        (good ? "" : "<p><b>" + esc(t("yourAns")) + "</b> " + (p ? mi(p.t) : "<i>" + esc(t("none")) + "</i>") + "</p>") + "<p><b>" + esc(t("goodAns")) + "</b> " + (a ? mi(a.t) : "") + "</p><p>" + mi(q.why) + '</p><p class="small">' + esc(q.domNom) + ' · <a href="' + esc(q.src) + '" target="_blank" rel="noopener">' + esc(t("source")) + "</a></p>" + reportBtn(e.id, q.n) + "</div></details>";
     }).join("");
     var main = examHeader(e, t("mockResult")) +
       '<header class="page-head"><span class="code-tag">' + esc(e.code) + " · " + esc(t("mockExam")) + "</span><h1>" + esc(pass ? t("passed") : t("notYet")) + "</h1></header>" +
@@ -1119,6 +1206,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
   // ---------- Routage ----------
   function routeTo(h) { if (location.hash === "#" + h) route(); else location.hash = "#" + h; }
+  function routeQuiet() { FOCUS = false; try { route(); } finally { FOCUS = true; } }
   function route() {
     if (!D) return;
     var h, m;
@@ -1156,39 +1244,45 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
           if (!miss.length) { location.replace("#" + e.id); return; }
           startPractice(Object.assign({}, base, { items: miss, side: examSide(e, "erreurs"), crumbs: examHeader(e, t("errorsCrumb")), title: t("reviewMistakes") }));
         }
-        else if (r === "examen") { if (M && M.id === e.id) drawMock(); else viewMockIntro(e); }
+        else if (r === "examen") { if (M && M.id === e.id) drawMock(FOCUS ? "title" : null); else viewMockIntro(e); }
         else if (r === "resultat") viewMockIntro(e);
         else viewExam(e);
       } else { viewHome(); }
     }
     renderFams(fam);
   }
+  // Raccourcis de la vue de question (entraînement, examen blanc). Jamais dans un champ de saisie ni dans le formulaire de signalement,
+  // seulement quand une carte de question est affichée, et désactivables (bouton sous la question, WCAG 2.1.4).
   document.addEventListener("keydown", function (ev) {
-    if (ev.ctrlKey || ev.metaKey || ev.altKey || /input|textarea/i.test((ev.target.tagName || "")) && ev.target.type !== "checkbox") return;
-    if (ev.target && ev.target.closest && ev.target.closest(".report, .report-form")) return;
-    var k = ev.key.toLowerCase();
+    var tg = ev.target && ev.target.closest ? ev.target : document.body;
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || !KEYS) return;
+    if (tg.isContentEditable || (/^(input|textarea|select)$/i.test(tg.tagName || "") && tg.type !== "checkbox")) return;
+    if (tg.closest(".report, .report-form, .search")) return;
+    if (!view.querySelector(".qcard .opts")) return;
+    var k = (ev.key || "").toLowerCase();
     if (P && !P.done) {
       if (/^[a-d]$/.test(k) && P.picks.length === P.i) { ev.preventDefault(); var x = P.items[P.i].opts.filter(function (o) { return o.l === k; })[0]; if (x) pAnswer(x.orig); }
-      else if (k === "enter" && P.picks.length > P.i && document.activeElement && document.activeElement.id !== "next") { ev.preventDefault(); pNext(); }
+      // Entrée sur un lien, un bouton ou un résumé garde son action normale (ex. « Source officielle ») ; ailleurs, elle passe à la suite.
+      else if (k === "enter" && P.picks.length > P.i && !tg.closest("a, button, summary, input, label, [role=button]")) { ev.preventDefault(); pNext(); }
     } else if (M) {
-      if (/^[a-d]$/.test(k)) { ev.preventDefault(); mPick(M.items[M.i].opts["abcd".indexOf(k)]); }
-      else if (k === "arrowright" && M.i < M.items.length - 1) { M.i++; save(); drawMock(); }
-      else if (k === "arrowleft" && M.i > 0) { M.i--; save(); drawMock(); }
+      if (/^[a-d]$/.test(k)) { var o = M.items[M.i].opts["abcd".indexOf(k)]; if (o) { ev.preventDefault(); mPick(o); } }
+      else if (k === "arrowright" && M.i < M.items.length - 1) { ev.preventDefault(); M.i++; save(); drawMock("title"); }
+      else if (k === "arrowleft" && M.i > 0) { ev.preventDefault(); M.i--; save(); drawMock("title"); }
     }
   });
-  window.addEventListener("hashchange", route);
+  window.addEventListener("hashchange", function () { FOCUS = true; route(); });
 
   // ---------- Chargement des données de la langue choisie ----------
   function apply(d) { D = d; FAM = {}; EX = {}; d.familles.forEach(function (f) { FAM[f.id] = f; }); d.examens.forEach(function (e) { EX[e.id] = e; }); }
   function load(keepView) {
     var file = L === "en" ? "data-en.json" : "data.json";
-    if (CACHE[file]) { apply(CACHE[file]); if (M) M = null; route(); return; }
+    if (CACHE[file]) { apply(CACHE[file]); if (M) M = null; routeQuiet(); return; }
     if (!keepView) view.innerHTML = '<p class="small">' + esc(t("loading")) + "</p>";
     // no-cache : le navigateur revalide le fichier (réponse 304 si inchangé), pour ne pas servir d'anciennes questions après une publication.
     fetch(file, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       CACHE[file] = d;
       if (file !== (L === "en" ? "data-en.json" : "data.json")) return; // langue changée pendant le chargement : la réponse la plus récente s'applique
-      apply(d); if (M) M = null; route();
+      apply(d); if (M) M = null; routeQuiet();
     }).catch(function () {
       if (file !== (L === "en" ? "data-en.json" : "data.json")) return; // échec d'une langue abandonnée : la page affichée reste
       view.innerHTML = '<p class="notice">' + esc(t("loadErr")) + "</p>";
