@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-a8zD6GZrhNyyWbbgGheCYBK/qBno8o42vymGXHjEpoM=' 'sha256-KxG4KemuG03E2cawxGJMDQDoVxu1QbZbE2VnARTe4wc=' https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-a8zD6GZrhNyyWbbgGheCYBK/qBno8o42vymGXHjEpoM=' 'sha256-lShJnWrJd+vfGr/7SPWdCq7Q6XI9xmuqb2JpsuL9LB0=' https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prépa Certifs</title>
@@ -366,6 +366,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .info { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 6px 16px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: inset 3px 0 0 var(--fam, var(--accent)); }
 .info time { font: 500 0.82rem var(--f-mono); color: var(--muted); }
 .info p { margin: 0; max-width: 70ch; }
+.legal { max-width: 70ch; }
+.legal h2 { font-size: 1.05rem; margin: 1.6em 0 0.4em; }
+.legal p { margin: 0; line-height: 1.6; }
+.foot a { color: var(--ink); text-decoration: underline; }
 .info .links { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.86rem; }
 .info .fam-t { font: 500 0.8rem var(--f-mono); color: var(--fam); }
 @media (max-width: 720px) {
@@ -418,6 +422,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       loading: "Chargement…", brandAria: "Prépa Certifs, accueil", famsAria: "Familles", searchPh: "Chercher un examen : AZ-104, Copilot…", searchAria: "Chercher un examen ou une formation",
       noMatch: "Aucun examen ne correspond.", course: "Cours", formation: "Formation",
       themeToDark: "Passer en mode sombre", themeToLight: "Passer en mode clair", langAria: "Switch to English",
+      legalLink: "Mentions légales et confidentialité", legalT: "Mentions légales et confidentialité",
+      legal: [["Éditeur", "Othmen Mtira, à titre personnel. Site gratuit, sans publicité ni but commercial."],
+        ["Contact", "Par les issues du dépôt public du site : "],
+        ["Hébergeur", "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis."],
+        ["Confidentialité", "Le site ne dépose aucun cookie et ne mesure pas l'audience. Ta progression, le thème, la langue et le réglage des raccourcis restent dans le stockage local de ton navigateur. Ils ne sont envoyés nulle part et tu peux les effacer en vidant les données du site. Pour afficher la page, ton navigateur charge des polices chez Google Fonts et une bibliothèque chez cdnjs : ces services reçoivent ton adresse IP, comme pour toute ressource chargée sur le web."],
+        ["Marques", "Microsoft, GitHub, Anthropic, Claude, Atlassian et les noms de leurs produits sont des marques de leurs propriétaires. Ce site n'est affilié à aucun d'eux."]],
       foot: "Site indépendant, non affilié à Microsoft, GitHub, Anthropic ni Atlassian. Les questions sont rédigées à partir de la documentation officielle, citée sous chaque réponse. Vérifie toujours le programme officiel avant ton examen.",
       crumbAria: "Fil d'Ariane", home: "Accueil", toc: "Sommaire",
       heroA: "Révise ta certification ", heroB: "Claude, Copilot, GitHub, Power Platform, Azure ou Jira", heroC: ".",
@@ -465,6 +475,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       loading: "Loading…", brandAria: "Prépa Certifs, home", famsAria: "Families", searchPh: "Search an exam: AZ-104, Copilot…", searchAria: "Search an exam or a course",
       noMatch: "No exam matches.", course: "Course", formation: "Course",
       themeToDark: "Switch to dark mode", themeToLight: "Switch to light mode", langAria: "Passer en français",
+      legalLink: "Legal notice and privacy", legalT: "Legal notice and privacy",
+      legal: [["Publisher", "Othmen Mtira, as a private individual. Free site, with no advertising or commercial purpose."],
+        ["Contact", "Through the issues of the site's public repository: "],
+        ["Host", "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States."],
+        ["Privacy", "The site sets no cookies and does not measure traffic. Your progress, theme, language and shortcut setting stay in your browser's local storage. They are sent nowhere and you can erase them by clearing the site's data. To display the page, your browser loads fonts from Google Fonts and a library from cdnjs: these services receive your IP address, as for any resource loaded on the web."],
+        ["Trademarks", "Microsoft, GitHub, Anthropic, Claude, Atlassian and their product names are trademarks of their owners. This site is not affiliated with any of them."]],
       foot: "Independent site, not affiliated with Microsoft, GitHub, Anthropic or Atlassian. Questions are written from the official documentation, cited under each answer. Always check the official skills outline before your exam.",
       crumbAria: "Breadcrumb", home: "Home", toc: "Contents",
       heroA: "Prepare for your ", heroB: "Claude, Copilot, GitHub, Power Platform, Azure or Jira", heroC: " certification.",
@@ -562,7 +578,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     document.getElementById("brand").setAttribute("aria-label", t("brandAria"));
     document.getElementById("fams").setAttribute("aria-label", t("famsAria"));
     qInput.placeholder = t("searchPh"); qInput.setAttribute("aria-label", t("searchAria"));
-    document.getElementById("foot").textContent = t("foot");
+    document.getElementById("foot").innerHTML = esc(t("foot")) + ' <a href="#mentions-legales">' + esc(t("legalLink")) + "</a>";
     document.getElementById("skip").textContent = t("skip");
     paintTheme();
   }
@@ -855,6 +871,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       }).join("") + "</div></div>";
     setView(html);
     document.title = t("infosT") + " · Prépa Certifs";
+  }
+
+  function viewLegal() {
+    var html = '<div class="main">' + crumbs([[t("home"), "accueil"], [t("legalT")]]) +
+      '<header class="page-head"><h1>' + esc(t("legalT")) + "</h1></header>" +
+      '<div class="legal">' + t("legal").map(function (r, i) {
+        var extra = i === 1 ? '<a href="https://github.com/Omtira/prepa-certifs/issues" target="_blank" rel="noopener">github.com/Omtira/prepa-certifs/issues ↗</a>' : "";
+        return "<h2>" + esc(r[0]) + "</h2><p>" + esc(r[1]) + extra + "</p>";
+      }).join("") + "</div></div>";
+    setView(html);
+    document.title = t("legalT") + " · Prépa Certifs";
   }
 
   function viewHome() {
@@ -1215,6 +1242,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     P = null;
     var fam = null;
     if (h === "infos") viewInfos();
+    else if (h === "mentions-legales") viewLegal();
     else if ((m = h.match(/^famille-(.+)$/)) && FAM[m[1]]) { fam = m[1]; viewFamily(FAM[m[1]]); }
     else if ((m = h.match(/^formation-m(\d+)(?:-(.+))?$/)) && D.formations[+m[1] - 1]) {
       fam = "claude";
