@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-a8zD6GZrhNyyWbbgGheCYBK/qBno8o42vymGXHjEpoM=' 'sha256-lShJnWrJd+vfGr/7SPWdCq7Q6XI9xmuqb2JpsuL9LB0=' https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-a8zD6GZrhNyyWbbgGheCYBK/qBno8o42vymGXHjEpoM=' 'sha256-WJVozgzqcwcb3BKiQkIkWugmXzfRNCZpVW8y8A9br+w=' https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prépa Certifs</title>
@@ -34,7 +34,7 @@
   --ok: #19774a; --ok-soft: #dff1e7;
   --bad: #b0352b; --bad-soft: #f8e2df;
   --warn: #8a5a00; --warn-soft: #fbf0d8;
-  --fam-claude: #b4532a; --fam-copilot: #0e7c86; --fam-github: #3d4a5c; --fam-power-platform: #7a3fa0; --fam-azure: #1f6fc0; --fam-atlassian: #2c7a3f;
+  --fam-claude: #b4532a; --fam-copilot: #0e7c86; --fam-github: #3d4a5c; --fam-power-platform: #7a3fa0; --fam-azure: #1f6fc0; --fam-atlassian: #2c7a3f; --fam-kubernetes: #326ce5;
   --shadow: 0 1px 2px rgba(20, 27, 43, 0.06), 0 8px 24px rgba(20, 27, 43, 0.08);
   --glow: rgba(47, 84, 214, 0.14);
   --f-display: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
@@ -47,7 +47,7 @@
     --bg: #0e131b; --surface: #151c27; --sunk: #1b2330; --ink: #e6eaf1; --muted: #9aa4b6; --line: #27313f;
     --accent: #93a8ff; --accent-soft: #212a47; --ok: #5ccb92; --ok-soft: #15301f; --bad: #f0897d; --bad-soft: #3a1c19;
     --warn: #e7c06c; --warn-soft: #322811;
-    --fam-claude: #e0875f; --fam-copilot: #4cc2cc; --fam-github: #b4bfcf; --fam-power-platform: #c08ae0; --fam-azure: #6fb0f0; --fam-atlassian: #6cc584;
+    --fam-claude: #e0875f; --fam-copilot: #4cc2cc; --fam-github: #b4bfcf; --fam-power-platform: #c08ae0; --fam-azure: #6fb0f0; --fam-atlassian: #6cc584; --fam-kubernetes: #8ab0ff;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px rgba(0, 0, 0, 0.35);
     --glow: rgba(147, 168, 255, 0.16);
     color-scheme: dark;
@@ -57,7 +57,7 @@
   --bg: #0e131b; --surface: #151c27; --sunk: #1b2330; --ink: #e6eaf1; --muted: #9aa4b6; --line: #27313f;
   --accent: #93a8ff; --accent-soft: #212a47; --ok: #5ccb92; --ok-soft: #15301f; --bad: #f0897d; --bad-soft: #3a1c19;
   --warn: #e7c06c; --warn-soft: #322811;
-  --fam-claude: #e0875f; --fam-copilot: #4cc2cc; --fam-github: #b4bfcf; --fam-power-platform: #c08ae0; --fam-azure: #6fb0f0; --fam-atlassian: #6cc584;
+  --fam-claude: #e0875f; --fam-copilot: #4cc2cc; --fam-github: #b4bfcf; --fam-power-platform: #c08ae0; --fam-azure: #6fb0f0; --fam-atlassian: #6cc584; --fam-kubernetes: #8ab0ff;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px rgba(0, 0, 0, 0.35);
   --glow: rgba(147, 168, 255, 0.16);
   color-scheme: dark;
@@ -78,6 +78,7 @@ pre code { background: none; padding: 0; }
 [data-fam="power-platform"] { --fam: var(--fam-power-platform); }
 [data-fam="azure"] { --fam: var(--fam-azure); }
 [data-fam="atlassian"] { --fam: var(--fam-atlassian); }
+[data-fam="kubernetes"] { --fam: var(--fam-kubernetes); }
 
 /* Barre du haut */
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
@@ -427,10 +428,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         ["Contact", "Par les issues du dépôt public du site : "],
         ["Hébergeur", "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis."],
         ["Confidentialité", "Le site ne dépose aucun cookie et ne mesure pas l'audience. Ta progression, le thème, la langue et le réglage des raccourcis restent dans le stockage local de ton navigateur. Ils ne sont envoyés nulle part et tu peux les effacer en vidant les données du site. Pour afficher la page, ton navigateur charge des polices chez Google Fonts et une bibliothèque chez cdnjs : ces services reçoivent ton adresse IP, comme pour toute ressource chargée sur le web."],
-        ["Marques", "Microsoft, GitHub, Anthropic, Claude, Atlassian et les noms de leurs produits sont des marques de leurs propriétaires. Ce site n'est affilié à aucun d'eux."]],
-      foot: "Site indépendant, non affilié à Microsoft, GitHub, Anthropic ni Atlassian. Les questions sont rédigées à partir de la documentation officielle, citée sous chaque réponse. Vérifie toujours le programme officiel avant ton examen.",
+        ["Marques", "Microsoft, GitHub, Anthropic, Claude, Atlassian, la Linux Foundation, Kubernetes et les noms de leurs produits sont des marques de leurs propriétaires. Ce site n'est affilié à aucun d'eux."]],
+      foot: "Site indépendant, non affilié à Microsoft, GitHub, Anthropic, Atlassian, la Linux Foundation ni la CNCF. Les questions sont rédigées à partir de la documentation officielle, citée sous chaque réponse. Vérifie toujours le programme officiel avant ton examen.",
       crumbAria: "Fil d'Ariane", home: "Accueil", toc: "Sommaire",
-      heroA: "Révise ta certification ", heroB: "Claude, Copilot, GitHub, Power Platform, Azure ou Jira", heroC: ".",
+      heroA: "Révise ta certification ", heroB: "Claude, Copilot, GitHub, Power Platform, Azure, Jira ou Kubernetes", heroC: ".",
       heroLede: "Une fiche par domaine du programme officiel, des questions d'entraînement corrigées avec leur source, et un examen blanc chronométré noté sur 1000.",
       figExams: "examens", figQs: "questions", figCourses: "cours Claude",
       tryLbl: "Essaie une question", tryPick: "Choisis une réponse.", tryOk: "Bonne réponse.", tryKo: "Raté : la bonne réponse est {l}).", tryNext: "Autre question", tryMore: "Toutes les questions {c} →",
@@ -450,6 +451,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       missedMeta: "{n} à reprendre", mocksLine: "Examens blancs : {n} · meilleur score {b}/1000, dernier {l}/1000.",
       officialProg: "Programme officiel", ofExam: "{p} % de l'examen", qCount1: "1 question", qCountN: "{n} questions", rightOf: "{a}/{b} justes", notStarted: "Pas commencé",
       progDate: "Programme « Skills measured » du {d}. Vérifie la date sur le guide officiel avant ton examen : Microsoft le met à jour régulièrement.",
+      progDateOther: "Programme lu le {d} sur la page officielle de l'examen. Vérifie-le avant ton examen : l'éditeur peut le modifier.",
       certPage: "Page officielle de la certification ↗", guide: "Guide d'étude officiel ↗", notTranslated: "",
       practiceDomain: "S'entraîner sur ce domaine ({n})", toMock: "Examen blanc →",
       answersAria: "Réponses", good1: "{n} bonne", goodN: "{n} bonnes", keysHint: "Clavier : <span class=\"kbd\">a</span> à <span class=\"kbd\">d</span> pour répondre, <span class=\"kbd\">Entrée</span> pour continuer.",
@@ -480,10 +482,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         ["Contact", "Through the issues of the site's public repository: "],
         ["Host", "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States."],
         ["Privacy", "The site sets no cookies and does not measure traffic. Your progress, theme, language and shortcut setting stay in your browser's local storage. They are sent nowhere and you can erase them by clearing the site's data. To display the page, your browser loads fonts from Google Fonts and a library from cdnjs: these services receive your IP address, as for any resource loaded on the web."],
-        ["Trademarks", "Microsoft, GitHub, Anthropic, Claude, Atlassian and their product names are trademarks of their owners. This site is not affiliated with any of them."]],
-      foot: "Independent site, not affiliated with Microsoft, GitHub, Anthropic or Atlassian. Questions are written from the official documentation, cited under each answer. Always check the official skills outline before your exam.",
+        ["Trademarks", "Microsoft, GitHub, Anthropic, Claude, Atlassian, the Linux Foundation, Kubernetes and their product names are trademarks of their owners. This site is not affiliated with any of them."]],
+      foot: "Independent site, not affiliated with Microsoft, GitHub, Anthropic, Atlassian, the Linux Foundation or the CNCF. Questions are written from the official documentation, cited under each answer. Always check the official skills outline before your exam.",
       crumbAria: "Breadcrumb", home: "Home", toc: "Contents",
-      heroA: "Prepare for your ", heroB: "Claude, Copilot, GitHub, Power Platform, Azure or Jira", heroC: " certification.",
+      heroA: "Prepare for your ", heroB: "Claude, Copilot, GitHub, Power Platform, Azure, Jira or Kubernetes", heroC: " certification.",
       heroLede: "A study sheet for each domain of the official skills outline, practice questions explained with their source, and a timed mock exam scored out of 1000.",
       figExams: "exams", figQs: "questions", figCourses: "Claude courses",
       tryLbl: "Try a question", tryPick: "Pick an answer.", tryOk: "Correct.", tryKo: "Not quite: the right answer is {l}).", tryNext: "Another question", tryMore: "All {c} questions →",
@@ -503,6 +505,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       missedMeta: "{n} to retry", mocksLine: "Mock exams: {n} · best score {b}/1000, last {l}/1000.",
       officialProg: "Official skills outline", ofExam: "{p}% of the exam", qCount1: "1 question", qCountN: "{n} questions", rightOf: "{a}/{b} correct", notStarted: "Not started",
       progDate: "“Skills measured” outline dated {d}. Check the date on the official study guide before your exam: Microsoft updates it regularly.",
+      progDateOther: "Outline read on {d} from the official exam page. Check it before your exam: the vendor may change it.",
       certPage: "Official certification page ↗", guide: "Official study guide ↗", notTranslated: "This exam is not translated into English yet: its content is shown in French.",
       practiceDomain: "Practice this domain ({n})", toMock: "Mock exam →",
       answersAria: "Answers", good1: "{n} correct", goodN: "{n} correct", keysHint: "Keyboard: <span class=\"kbd\">a</span> to <span class=\"kbd\">d</span> to answer, <span class=\"kbd\">Enter</span> to continue.",
@@ -970,7 +973,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       (mocks.length ? '<p class="small">' + esc(t("mocksLine", { n: mocks.length, b: best, l: mocks[mocks.length - 1].score })) + "</p>" : "") +
       '<h2 style="font-size:1.2rem">' + esc(t("officialProg")) + "</h2>" +
       '<div class="domains">' + doms + "</div>" +
-      '<p class="small">' + esc(t("progDate", { d: fmtDate(e.programme_date) })) + "</p>" +
+      '<p class="small">' + esc(t(/learn\.microsoft\.com/.test(e.programme_url || "") ? "progDate" : "progDateOther", { d: fmtDate(e.programme_date) })) + "</p>" +
       '<div class="links"><a class="btn" href="' + esc(e.url) + '">' + esc(t("certPage")) + '</a><a class="btn" href="' + esc(e.programme_url) + '">' + esc(t("guide")) + "</a></div>";
     setView(sideWrap(examSide(e, ""), main), e.famille);
     bindSide();
