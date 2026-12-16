@@ -79,6 +79,7 @@ pre code { background: none; padding: 0; }
 [data-fam="azure"] { --fam: var(--fam-azure); }
 [data-fam="atlassian"] { --fam: var(--fam-atlassian); }
 [data-fam="kubernetes"] { --fam: var(--fam-kubernetes); }
+[data-fam] { --fam-soft: color-mix(in srgb, var(--fam) 12%, var(--surface)); }
 
 /* Barre du haut */
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
@@ -94,6 +95,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .fams a::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--fam); transition: transform .25s var(--ease); }
 .fams a:hover::before, .fams a.active::before { transform: rotate(45deg) scale(1.15); }
 .fams a:hover, .fams a.active { background: var(--sunk); color: var(--ink); }
+.fams a.active { background: var(--fam-soft); }
 .search { position: relative; margin-left: auto; flex: 0 1 240px; min-width: 0; }
 .search input { width: 100%; font: inherit; font-size: 0.92rem; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); transition: border-color .2s, box-shadow .2s; }
 .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--glow); outline: none; }
@@ -178,6 +180,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .fam-head p { margin: 0; color: var(--muted); font-size: 0.93rem; flex: 1 1 320px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
 .card { display: flex; flex-direction: column; gap: 8px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink); min-width: 0; position: relative; transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s; }
+.card { border-top: 3px solid var(--fam); }
 .card:hover { border-color: var(--fam); transform: translateY(-3px); box-shadow: var(--shadow); }
 .card .row1 { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .card .c { font: 500 0.85rem var(--f-mono); color: var(--fam); }
@@ -251,15 +254,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .qcount { font: 500 0.85rem var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
 .qbar { height: 6px; background: var(--sunk); border-radius: 3px; overflow: hidden; }
 .qbar i { display: block; height: 100%; background: var(--fam, var(--accent)); transition: width .4s var(--ease); }
-.qcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
-.qtag { font: 500 0.78rem var(--f-mono); color: var(--muted); }
+.qcard { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--fam, var(--line)); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+.qtag { font: 500 0.78rem var(--f-mono); color: var(--fam, var(--muted)); }
 .qtext { font-family: var(--f-display); font-size: 1.12rem; font-weight: 700; line-height: 1.45; margin: 0; }
 .opts { display: flex; flex-direction: column; gap: 8px; }
 .opt { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; text-align: left; font: 400 0.98rem/1.5 var(--f-body); color: var(--ink); background: var(--bg); border: 1.5px solid transparent; border-radius: 8px; padding: 11px 14px; cursor: pointer; transition: border-color .2s, background-color .25s, transform .15s var(--ease), opacity .3s; }
-.opt:hover:not(:disabled) { border-color: var(--accent); transform: translateX(3px); }
+.opt:hover:not(:disabled) { border-color: var(--fam, var(--accent)); transform: translateX(3px); }
 .opt .l { font: 500 0.95rem var(--f-mono); color: var(--muted); }
 .opt:disabled { cursor: default; }
-.opt.picked { border-color: var(--accent); background: var(--accent-soft); }
+.opt.picked { border-color: var(--fam, var(--accent)); background: var(--fam-soft, var(--accent-soft)); }
 .opt.right { background: var(--ok-soft); border-color: var(--ok); animation: pop .4s var(--ease); }
 .opt.right .l { color: var(--ok); }
 .opt.wrong { background: var(--bad-soft); border-color: var(--bad); animation: shake .4s; }
